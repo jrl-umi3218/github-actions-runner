@@ -135,11 +135,18 @@ configure_runner() {
       --runnergroup "${_RUNNER_GROUP}" \
       --unattended \
       --replace \
+      --ephemeral \
       --disableupdate \
       "${ARGS[@]}"
 
-  [[ ! -d "${_RUNNER_WORKDIR}" ]] && mkdir "${_RUNNER_WORKDIR}"
-
+# Ensure a clean runner work directory to avoid git clone issues
+if [[ -d "${_RUNNER_WORKDIR}" ]]; then
+  echo "Cleaning up existing runner work directory: ${_RUNNER_WORKDIR}"
+  rm -rf "${_RUNNER_WORKDIR:?}"/*
+else
+  echo "Creating runner work directory: ${_RUNNER_WORKDIR}"
+  mkdir -p "${_RUNNER_WORKDIR}"
+fi
 }
 
 
