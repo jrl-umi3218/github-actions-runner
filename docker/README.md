@@ -46,3 +46,14 @@ $ ./gha_runner_create.sh org ga-bigci.lirmm isri-aist lirmm_private runc
 Warning the runc runtime version uses traditional docker-in-docker, e.g priviledged and with access to the system's docker host socket.
 This is much less secure than the sysbox alternative.
 
+## Troubleshooting ## 
+
+Basic Docker commands can be used to debug running self hosted runners: 
+
+```sh
+docker logs -f <name of the container>
+```
+
+```sh
+docker stop <name of the container>
+```
